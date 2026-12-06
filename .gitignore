@@ -14,8 +14,6 @@ tmp/
 .DS_Store
 Thumbs.db
 
-
-
-
+/.internal/
 notes/
 private/

@@ -1,52 +1,6 @@
-# Modular Imports
+# Modular imports
 
-EdenCSS can be imported as one full stylesheet or as separate CSS modules.
-
-## Full import
-
-```js
-import '@blcklab/edencss'
-```
-
-or:
-
-```js
-import '@blcklab/edencss/edencss.css'
-```
-
-Use full import when you want the easiest setup.
-
-## Modular import
-
-```js
-import '@blcklab/edencss/tokens.css'
-import '@blcklab/edencss/reset.css'
-import '@blcklab/edencss/base.css'
-import '@blcklab/edencss/layout.css'
-import '@blcklab/edencss/spacing.css'
-import '@blcklab/edencss/typography.css'
-```
-
-Use modular imports when you want to include only specific utility groups.
-
-## Available modules
-
-```txt
-tokens.css      CSS variables and design tokens
-reset.css       browser reset
-base.css        base body/form styles
-layout.css      container, section, stack, split, cluster, grid
-spacing.css     padding, margin, gap utilities
-sizing.css      width, height, max-width utilities
-typography.css  font, text size, weight, alignment, line-height
-colors.css      text, background, border color utilities
-effects.css     radius, shadow, glass, gradients, motion
-themes.css      theme variable overrides
-utilities.css   combined utility modules without reset/base/tokens
-edencss.css     complete full build
-```
-
-## Recommended minimal layout import
+The full `@blcklab/edencss/edencss.css` stylesheet is the easiest setup. To load only the modules you use, start with `tokens.css` and add the stylesheets you need.
 
 ```js
 import '@blcklab/edencss/tokens.css'
@@ -54,19 +8,20 @@ import '@blcklab/edencss/layout.css'
 import '@blcklab/edencss/spacing.css'
 ```
 
-## Recommended UI import
+This loads layout helpers and spacing classes for markup like `class="container stack-y gap-4"`.
 
-```js
-import '@blcklab/edencss/tokens.css'
-import '@blcklab/edencss/reset.css'
-import '@blcklab/edencss/base.css'
-import '@blcklab/edencss/layout.css'
-import '@blcklab/edencss/spacing.css'
-import '@blcklab/edencss/typography.css'
-import '@blcklab/edencss/colors.css'
-import '@blcklab/edencss/effects.css'
-```
+| Stylesheet | What it includes |
+| --- | --- |
+| `tokens.css` | CSS variables used by the other stylesheets. |
+| `reset.css` | Browser reset. |
+| `base.css` | Page typography, colors, and focus defaults. |
+| `layout.css` | Containers, stacks, clusters, centering, `auto-grid`, and `touch`. |
+| `spacing.css` | Padding, margins, and gaps. |
+| `sizing.css` | Width, height, and size limits. |
+| `typography.css` | Fonts, text sizes, alignment, and fluid text. |
+| `colors.css` | Text and background colors, color variants for borders, and gradients. |
+| `effects.css` | Glass, motion, and opacity. |
+| `themes.css` | Built-in theme variables. |
+| `utilities.css` | Spacing, sizing, display, flex, grid, typography, colors, borders, radius, shadows, effects, positioning, overflow, and accessibility. |
 
-## Important
-
-Most modules depend on variables from `tokens.css`, so import `tokens.css` first when using modular imports.
+Use `utilities.css` for classes such as `grid-2`, `rounded-xl`, and `shadow-md`. It already includes the smaller spacing, sizing, typography, colors, and effects modules. Add `layout.css` separately if you use classes such as `container` or `stack-y`.

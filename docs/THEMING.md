@@ -1,74 +1,42 @@
 # Themes
 
-EdenCSS themes are controlled through CSS variables and the `data-eden-theme` attribute.
-
-## Default theme
-
-Without a theme attribute, EdenCSS uses the default light variables.
+Set `data-eden-theme` on `<html>` to theme the whole page. The page uses `light` by default. The other built-in themes are `dark`, `midnight`, `glass`, `cyber`, and `aurora`.
 
 ```html
-<html>
+<html lang="en" data-eden-theme="dark">
 ```
 
-## Dark theme
+Set the attribute on a section to change its theme variables. Apply `bg-surface` and `text-text` to give the section the active theme's surface and text colors.
 
 ```html
-<html data-eden-theme="dark">
+<section data-eden-theme="midnight" class="bg-surface text-text rounded-xl p-4">
+  Preview a different theme here.
+</section>
 ```
 
-## Other themes
+## Switch themes
 
-Depending on the generated build, EdenCSS may include themes such as:
-
-```html
-<html data-eden-theme="midnight">
-<html data-eden-theme="cyber">
-<html data-eden-theme="aurora">
-```
-
-## Switch theme with JavaScript
+Set the attribute to a theme name. Remove it to return to the default.
 
 ```js
 document.documentElement.dataset.edenTheme = 'dark'
-```
 
-Reset to default:
-
-```js
+// Return to the default theme.
 delete document.documentElement.dataset.edenTheme
 ```
 
-## Customize theme variables
+The full stylesheet includes all themes. With [modular imports](MODULAR_IMPORTS.md), include `themes.css`.
 
-```css
-:root {
-  --eden-primary: #7c3aed;
-  --eden-bg: #ffffff;
-  --eden-text: #0f172a;
-  --eden-radius-xl: 1.5rem;
-}
-```
+## Change a theme's colors
 
-Dark theme override:
+Put your overrides in your app stylesheet. Match the theme selector you use in your markup.
 
 ```css
 [data-eden-theme="dark"] {
-  --eden-primary: #a78bfa;
-  --eden-bg: #020617;
+  --eden-bg: #101827;
+  --eden-surface: #172338;
   --eden-text: #f8fafc;
 }
 ```
 
-## Component token customization
-
-EdenCSS includes generic component tokens for future UI components or your own custom components.
-
-```css
-:root {
-  --eden-control-height-md: 44px;
-  --eden-control-radius: var(--eden-radius-lg);
-  --eden-surface-radius: var(--eden-radius-xl);
-  --eden-surface-shadow: var(--eden-shadow-md);
-  --eden-overlay-bg: rgba(15, 23, 42, 0.56);
-}
-```
+See [customization](customization.md) for fonts, radii, and layout tokens.
